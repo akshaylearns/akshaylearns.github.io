@@ -4,12 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090a10">
-  <title>Akshay Deepak Sudarshana | AI &amp; Software Engineering</title>
-  <meta name="description" content="Akshay Deepak Sudarshana, a computer science graduate from Kerala. Explore his work in computer vision, robotics and reliable software, with demos, project notes and source code.">
+  <title>Akshay Deepak Sudarshana | Python Developer · Backend &amp; Applied AI</title>
+  <meta name="description" content="Akshay Deepak Sudarshana is a 2026 computer science graduate based in Kerala. Explore his Python backends, applied machine learning projects, demos and source code.">
+  <meta property="og:title" content="Akshay Deepak Sudarshana | Python Developer">
+  <meta property="og:description" content="Backend engineering and applied AI projects, including order recovery, invoice review and computer vision.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://akshaylearns.github.io/assets/akshay.png">
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="app.js?v=2"></script>
   <script defer src="rover.js"></script>
   <script defer src="motion.js"></script>
 </head>
@@ -50,12 +54,12 @@
       <canvas id="waves" aria-hidden="true"></canvas>
       <div class="wrap stage">
         <div class="intro">
-          <p class="kicker"><span></span> Hello, I’m</p>
+          <p class="kicker"><span></span> Computer Science Graduate · 2026</p>
           <h1 id="name"><span>Akshay Deepak</span> <strong>Sudarshana<span>.</span></strong></h1>
-          <h2>AI/ML &amp; Software Engineer</h2>
-          <p class="lead">I build computer vision systems and backend software, from a waste-sorting rover to an order processor that recovers from crashes.</p>
+          <h2>Python Developer · Backend &amp; Applied AI</h2>
+          <p class="lead">I build software that helps people catch invoice errors, take attendance with a camera and recover orders after a crash.</p>
           <div class="actions">
-            <a class="button primary" href="#projects">Explore projects</a>
+            <a class="button primary" href="#projects">View projects</a>
             <a class="button outline" href="assets/Akshay-Deepak-Sudarshana-Resume.pdf" download><svg aria-hidden="true"><use href="#file"/></svg>Download résumé</a>
           </div>
           <div class="socials">
@@ -82,71 +86,259 @@
     <section id="about" class="section">
       <div class="wrap about-grid">
         <div class="reveal">
-          <p class="kicker"><span></span> About me</p>
-          <h2>Beyond the <em>model.</em></h2>
-          <p>I’m a computer science graduate from Kerala with an interest in AI and production support. For WasteBot, I worked on both the vision models and the connection between the rover and its mobile controller.</p>
-          <p>In Switchyard, I explored another kind of failure. What happens when a worker records a sale, then crashes before confirming it? I built a retry path that keeps a single ledger entry for that sale.</p>
+          <h2>About <em>me.</em></h2>
+          <p>I graduated with a B.Tech in Computer Science and Engineering and an 8.4 CGPA. I learned SQL by building an exam register, then took on a tougher problem in a hospital scheduling app.</p>
+          <p class="question">What if two people try to book the same appointment at the same time?</p>
+          <p>I put the booking rule in the database so it holds even when requests arrive together. I take a similar approach to machine learning, testing where a model makes mistakes and deciding when a person should review its output.</p>
+          <p class="focus">I’m interested in entry-level roles in backend development, applied AI and production support.</p>
         </div>
         <div class="background reveal">
           <div>
-            <p class="category">July – August 2024</p>
+            <p class="category">Internship · Jul – Aug 2024</p>
             <h3>AI &amp; Python Intern</h3><p class="org">Pacelab · Kochi, Kerala</p>
-            <p>I trained and evaluated image classification and object detection models, then integrated a model into a Python application.</p>
+            <p>I trained and evaluated image classifiers and object detectors, then integrated a trained model into a Python application.</p>
           </div>
           <div>
             <p class="category">Campus leadership</p>
-            <dl><dt>IEEE Student Branch</dt><dd>Vice Chair</dd><dt>IEDC</dt><dd>Finance Lead</dd><dt>National Service Scheme</dt><dd>Flagship Coordinator</dd></dl>
+            <dl><dt>Vice Chair</dt><dd>IEEE Student Branch</dd><dt>Finance Lead</dt><dd>IEDC</dd><dt>Flagship Coordinator</dt><dd>National Service Scheme</dd></dl>
           </div>
         </div>
+        <dl class="skills reveal">
+          <div><dt>Backend development</dt><dd>Python, Flask, FastAPI, MySQL, SQLite</dd></div>
+          <div><dt>Machine learning</dt><dd>OpenCV, TensorFlow, scikit-learn, model evaluation</dd></div>
+          <div><dt>Deployment &amp; support</dt><dd>Linux, Docker, Git, log analysis, network troubleshooting</dd></div>
+        </dl>
       </div>
     </section>
 
     <section id="projects" class="section wrap">
       <div class="section-heading reveal">
-        <div><p class="kicker"><span></span> Portfolio</p><h2>Selected <em>projects.</em></h2></div>
+        <div><p class="kicker"><span></span> Engineering work</p><h2>Selected <em>projects.</em></h2></div>
         <div class="filters" role="group" aria-label="Filter projects">
           <button aria-pressed="true" data-category="all">All</button>
+          <button aria-pressed="false" data-category="backend">Backend</button>
           <button aria-pressed="false" data-category="ai">AI / ML</button>
-          <button aria-pressed="false" data-category="software">Software</button>
         </div>
       </div>
-      <div class="showcase reveal" role="region" aria-label="Project gallery" aria-roledescription="carousel">
-        <div id="project-names" role="group" aria-label="Select a project"></div>
-        <article class="slide">
-          <div class="media">
-            <div class="art"></div>
-            <figure class="viewer" hidden>
-              <div class="scene">
-                <canvas id="rover-model" role="img" aria-label="Interactive four-wheel WasteBot concept model"></canvas>
-                <img id="rover" src="assets/projects/prototype.jpg" alt="Two views of the four-wheel WasteBot prototype">
-                <button class="rotate">Rotate view</button>
-              </div>
-              <figcaption>
-                <div class="stages" role="group" aria-label="WasteBot walkthrough">
-                  <button aria-pressed="true">Detect</button><button aria-pressed="false">Sort</button><button aria-pressed="false">Monitor</button>
-                </div>
-                <p id="stage-description" aria-live="polite">YOLOv8 locates an item. MobileNetV2 classifies the cropped camera image.</p>
-              </figcaption>
-            </figure>
-            <button class="switch-view" hidden>Explore 3D model</button>
-            <button class="zoom" aria-label="Enlarge project image" title="Enlarge image"><span></span></button>
-          </div>
-          <div class="details" aria-live="polite" aria-atomic="true">
-            <p class="category"></p>
-            <h3></h3>
-            <p class="description"></p>
-            <div class="tags"></div>
+      <div class="project-grid">
+        <article class="project reveal" data-type="backend" id="switchyard">
+          <button type="button" class="cover" aria-label="Explore Switchyard" aria-haspopup="dialog" aria-controls="switchyard-detail">
+            <span class="trace" aria-hidden="true">
+              <span class="log-title"><span>Order trace</span><span>ORD-00005</span></span>
+              <span class="route"><i></i>Ledger<span>Recovered</span></span>
+              <span class="route"><i></i>Fulfillment<span>Reserved</span></span>
+              <span class="route"><i></i>Analytics<span>Counted</span></span>
+            </span>
+          </button>
+          <div class="details">
+            <p class="category">Backend engineering</p>
+            <h3>Switchyard</h3>
+            <p class="description">I built an order processor that retries failed ledger updates without counting the same sale twice.</p>
+            <p class="evidence">21 automated tests cover recovery, warehouse operations and the AI assistant.</p>
+            <ul class="tags" aria-label="Technologies"><li>Python</li><li>Flask</li><li>SQLite</li></ul>
             <div class="project-links">
-              <a class="button primary source" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg>View on GitHub</a>
-              <button class="notes">Case study</button>
+              <button class="notes" aria-label="Switchyard case study" aria-haspopup="dialog" aria-controls="switchyard-detail">Case study</button>
+              <a href="https://github.com/akshaylearns/switchyard" class="source" target="_blank" rel="noopener" aria-label="View Switchyard on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+              <a class="demo" href="https://akshaylearns.github.io/switchyard/" target="_blank" rel="noopener">Live demo</a>
             </div>
           </div>
+          <dialog id="switchyard-detail" aria-labelledby="switchyard-title">
+            <div class="dialog-bar"><h2 id="switchyard-title">Switchyard</h2><button aria-label="Close case study" class="close" autofocus>×</button></div>
+            <div class="dialog-body">
+              <h3>The failure I designed for</h3>
+              <p>A worker can record a sale and crash before it confirms success. If the next worker simply repeats that write, the ledger counts the sale twice.</p>
+              <div class="example retry">
+                <p class="category">Retry simulation</p>
+                <div class="readout"><span>Write attempts <b id="attempts">1</b></span><span>Ledger entries <b>1</b></span><span>Revenue <b>$48</b></span></div>
+                <p id="retry-state" aria-live="polite">The worker booked $48, then crashed before confirming the write.</p>
+                <button class="button primary" id="retry-order">Retry order</button>
+              </div>
+              <h3>How I handled retries</h3>
+              <p>I save the order and its pending work in the same database transaction. Each consumer checks for a previous write before applying a retry. The warehouse saves incoming reservations and its position in the feed together so it can resume after an outage.</p>
+              <h3>How I checked it</h3>
+              <p>In a local benchmark, 100 orders produced 300 confirmed deliveries across the ledger, fulfillment and analytics. A separate test stopped the warehouse, accepted another reservation and checked the pick list after restart.</p>
+              <h3>Try the full demo</h3>
+              <p>Open ORD-00005 and replay its failed ledger delivery. Then check the warehouse pick list. The public demo runs the Python services in a browser worker with sample data.</p>
+              <div class="project-links"><a href="https://github.com/akshaylearns/switchyard" class="source" target="_blank" rel="noopener" aria-label="View Switchyard on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+              <a class="demo" href="https://akshaylearns.github.io/switchyard/" target="_blank" rel="noopener">Live demo</a></div>
+            </div>
+          </dialog>
         </article>
-        <div class="pagination">
-          <button class="previous">Previous</button>
-          <div class="indicators" aria-hidden="true"></div>
-          <button class="next">Next project</button>
-        </div>
+        <article class="project reveal" data-type="ai" id="receiptflow">
+          <button type="button" class="cover" aria-label="Explore ReceiptFlow" aria-haspopup="dialog" aria-controls="receiptflow-detail">
+            <img src="assets/projects/receiptflow.jpg" alt="ReceiptFlow showing a sample invoice beside its editable fields and line items." loading="lazy">
+          </button>
+          <div class="details">
+            <p class="category">Applied machine learning</p>
+            <h3>ReceiptFlow</h3>
+            <p class="description">My invoice review tool reads scans, suggests an expense category and flags totals that don’t add up.</p>
+            <p class="evidence">The classifier reached 88% accuracy on 108 synthetic examples in five-fold cross-validation.</p>
+            <ul class="tags" aria-label="Technologies"><li>FastAPI</li><li>RapidOCR</li><li>scikit-learn</li></ul>
+            <div class="project-links">
+              <button class="notes" aria-label="ReceiptFlow case study" aria-haspopup="dialog" aria-controls="receiptflow-detail">Case study</button>
+              <a href="https://github.com/akshaylearns/ReceiptFlow" class="source" target="_blank" rel="noopener" aria-label="View ReceiptFlow on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+            </div>
+          </div>
+          <dialog id="receiptflow-detail" aria-labelledby="receiptflow-title">
+            <div class="dialog-bar"><h2 id="receiptflow-title">ReceiptFlow</h2><button aria-label="Close case study" class="close" autofocus>×</button></div>
+            <div class="media">
+              <img class="full-image" src="assets/projects/receiptflow.jpg" alt="ReceiptFlow showing a sample invoice beside its editable fields and line items." loading="lazy">
+            </div>
+            <div class="dialog-body">
+              <h3>From scan to draft</h3>
+              <p>I used OCR for scanned invoices and read text directly from digital PDFs. A logistic regression model uses the vendor and item descriptions to suggest one of six expense categories.</p>
+              <div class="example reconcile">
+                <p class="category">Check the sample invoice</p>
+                <p>Items total ₹1,400. The printed total is ₹1,652.</p>
+                <div class="tax"><label for="tax">Tax in ₹</label><input type="number" inputmode="decimal" id="tax" value="250" step="0.01" min="0" max="99999" required><button class="button outline" id="fix-tax">Use invoice tax</button></div>
+                <p id="review-state" aria-live="polite"></p>
+              </div>
+              <h3>Where people make the decision</h3>
+              <p>The reviewer can compare each field with the original, fix the tax or line items and save a draft. Only verified expenses appear in spending reports. Uploading the same file twice returns the existing record.</p>
+              <h3>What the evaluation covers</h3>
+              <p>Five-fold cross-validation gave 87.96% category accuracy on 108 hand-written synthetic descriptions, evenly split across six categories. This measures the category model. OCR quality on real receipts is a separate question.</p>
+              <div class="project-links"><a href="https://github.com/akshaylearns/ReceiptFlow" class="source" target="_blank" rel="noopener" aria-label="View ReceiptFlow on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a></div>
+            </div>
+          </dialog>
+        </article>
+        <article class="project reveal" data-type="ai" id="classbook">
+          <button type="button" class="cover" aria-label="Explore Classbook" aria-haspopup="dialog" aria-controls="classbook-detail">
+            <img src="assets/projects/classbook.jpg" alt="Classbook teacher dashboard with class attendance, marks and lesson registers." loading="lazy">
+          </button>
+          <div class="details">
+            <p class="category">Computer vision</p>
+            <h3>Classbook</h3>
+            <p class="description">Teachers can take attendance with a camera and correct suggested matches before saving the register.</p>
+            <p class="evidence">I kept the pretrained model after fine-tuning gave the same results on a small test set.</p>
+            <ul class="tags" aria-label="Technologies"><li>FaceNet</li><li>OpenCV</li><li>Flask</li></ul>
+            <div class="project-links">
+              <button class="notes" aria-label="Classbook case study" aria-haspopup="dialog" aria-controls="classbook-detail">Case study</button>
+              <a href="https://github.com/akshaylearns/classbook" class="source" target="_blank" rel="noopener" aria-label="View Classbook on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+            </div>
+          </div>
+          <dialog id="classbook-detail" aria-labelledby="classbook-title">
+            <div class="dialog-bar"><h2 id="classbook-title">Classbook</h2><button aria-label="Close case study" class="close" autofocus>×</button></div>
+            <div class="media">
+              <img class="full-image" src="assets/projects/classbook.jpg" alt="Classbook teacher dashboard with class attendance, marks and lesson registers." loading="lazy">
+            </div>
+            <div class="dialog-body">
+              <h3>Making attendance reviewable</h3>
+              <p>I built Classbook for my B.Tech mini project. A teacher can take the roll manually or review camera suggestions for a specific lesson. Students sign in to see their own attendance and marks.</p>
+              <h3>Limiting the search</h3>
+              <p>I use MTCNN to locate faces and FaceNet to encode each portrait into 512 numbers. The application compares a new face only with students in the selected class who enrolled with the same model version.</p>
+              <h3>Why I kept the pretrained model</h3>
+              <p>I compared the original model and a fine-tuned version on 12 separate photos of three people. Both missed one of 18 same-person pairs and accepted none of 48 different-person pairs. This small test gave me no evidence that tuning improved the model. Testing in different classrooms and lighting conditions is still needed.</p>
+              <div class="project-links"><a href="https://github.com/akshaylearns/classbook" class="source" target="_blank" rel="noopener" aria-label="View Classbook on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a></div>
+            </div>
+          </dialog>
+        </article>
+        <article class="project reveal" data-type="backend" id="hospital">
+          <button type="button" class="cover" aria-label="Explore Hospital System" aria-haspopup="dialog" aria-controls="hospital-detail">
+            <img src="assets/projects/hospital.png" alt="The Hospital System sign-in screen with separate administrator and doctor roles." loading="lazy">
+          </button>
+          <div class="details">
+            <p class="category">Database design</p>
+            <h3>Hospital System</h3>
+            <p class="description">I designed a scheduling app that prevents two patients from booking the same doctor at the same time.</p>
+            <p class="evidence">MySQL enforces the booking rules even when two requests arrive together.</p>
+            <ul class="tags" aria-label="Technologies"><li>Flask</li><li>MySQL</li><li>Docker</li></ul>
+            <div class="project-links">
+              <button class="notes" aria-label="Hospital System case study" aria-haspopup="dialog" aria-controls="hospital-detail">Case study</button>
+              <a href="https://github.com/akshaylearns/hospital-system" class="source" target="_blank" rel="noopener" aria-label="View Hospital System on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+            </div>
+          </div>
+          <dialog id="hospital-detail" aria-labelledby="hospital-title">
+            <div class="dialog-bar"><h2 id="hospital-title">Hospital System</h2><button aria-label="Close case study" class="close" autofocus>×</button></div>
+            <div class="media">
+              <img class="full-image" src="assets/projects/hospital.png" alt="The Hospital System sign-in screen with separate administrator and doctor roles." loading="lazy">
+            </div>
+            <div class="dialog-body">
+              <h3>When two people book at once</h3>
+              <p>A check in the web form can miss a competing request. I used unique constraints in MySQL to prevent a doctor or a patient from holding two active appointments for the same slot.</p>
+              <h3>Keeping patient records consistent</h3>
+              <p>The server looks up each patient’s assigned doctor. A discharge updates the patient and cancels open bookings in a single transaction. Completed visits keep their original dates.</p>
+              <h3>Testing the workflow</h3>
+              <p>The integration test creates temporary accounts and checks booking, discharge and access permissions for staff.</p>
+              <div class="project-links"><a href="https://github.com/akshaylearns/hospital-system" class="source" target="_blank" rel="noopener" aria-label="View Hospital System on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a></div>
+            </div>
+          </dialog>
+        </article>
+        <article class="project reveal" data-type="ai" id="wastebot">
+          <button type="button" class="cover" aria-label="Explore WasteBot" aria-haspopup="dialog" aria-controls="wastebot-detail">
+            <span class="prototype"></span><span class="prototype"></span>
+          </button>
+          <div class="details">
+            <p class="category">Edge AI & robotics</p>
+            <h3>WasteBot</h3>
+            <p class="description">For our final-year team project, I deployed vision models on a Raspberry Pi and connected the rover to a mobile controller.</p>
+            <p class="evidence">The classifier identified 87 of 94 paper and plastic photos after we removed duplicates and overlap.</p>
+            <ul class="tags" aria-label="Technologies"><li>YOLOv8</li><li>MobileNetV2</li><li>Linux</li></ul>
+            <div class="project-links">
+              <button class="notes" aria-label="WasteBot case study" aria-haspopup="dialog" aria-controls="wastebot-detail">Case study</button>
+              <a href="https://github.com/akshaylearns/WasteBot" class="source" target="_blank" rel="noopener" aria-label="View WasteBot on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+            </div>
+          </div>
+          <dialog id="wastebot-detail" aria-labelledby="wastebot-title">
+            <div class="dialog-bar"><h2 id="wastebot-title">WasteBot</h2><button aria-label="Close case study" class="close" autofocus>×</button></div>
+            <div class="media">
+              <img class="full-image" src="assets/projects/prototype.jpg" alt="Two views of the four-wheel rover prototype from the final-year project report." loading="lazy">
+              <figure class="viewer" hidden>
+                <div class="scene">
+                  <canvas id="rover-model" role="img" aria-label="Interactive four-wheel WasteBot concept model"></canvas>
+                  <img id="rover" src="assets/projects/prototype.jpg" alt="Two views of the four-wheel WasteBot prototype">
+                  <button class="rotate">Rotate view</button>
+                </div>
+                <figcaption>
+                  <div class="stages" role="group" aria-label="WasteBot walkthrough">
+                    <button aria-pressed="true">Detect</button><button aria-pressed="false">Sort</button><button aria-pressed="false">Monitor</button>
+                  </div>
+                  <p id="stage-description" aria-live="polite">YOLOv8 locates an item. MobileNetV2 classifies the cropped camera image.</p>
+                </figcaption>
+              </figure>
+              <button class="switch-view" aria-pressed="false">How it works</button>
+            </div>
+            <div class="dialog-body">
+              <h3>My part in the team project</h3>
+              <p>I trained and deployed YOLOv8 to locate objects and MobileNetV2 to classify the cropped images. I also set up TCP communication between the Raspberry Pi and the Flutter app and debugged connection issues.</p>
+              <h3>What we could measure</h3>
+              <p>Our classifier correctly identified 87 of 94 paper and plastic source photos after we removed duplicates and overlaps with the training and validation sets. We had too few metal samples to assess that class reliably.</p>
+              <h3>What changed on the prototype</h3>
+              <p>Automatic pickup was unreliable on the bench. The revised design gives the operator control of the gripper over live video. The team still needs to verify the grasp and basket alignment on the physical rover.</p>
+              <div class="project-links"><a href="https://github.com/akshaylearns/WasteBot" class="source" target="_blank" rel="noopener" aria-label="View WasteBot on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a></div>
+            </div>
+          </dialog>
+        </article>
+        <article class="project reveal" data-type="backend" id="marks">
+          <button type="button" class="cover" aria-label="Explore Mark Management" aria-haspopup="dialog" aria-controls="marks-detail">
+            <img src="assets/projects/marks.png" alt="An example mark sheet listing a fictional student’s subject scores for the midterm." loading="lazy">
+          </button>
+          <div class="details">
+            <p class="category">Web development & SQL</p>
+            <h3>Mark Management</h3>
+            <p class="description">A Flask exam register turns individual subject scores into a student’s mark sheet for a chosen exam.</p>
+            <p class="evidence">A three-part key prevents duplicate scores and keeps midterms and finals separate.</p>
+            <ul class="tags" aria-label="Technologies"><li>Python</li><li>Flask</li><li>MySQL</li></ul>
+            <div class="project-links">
+              <button class="notes" aria-label="Mark Management case study" aria-haspopup="dialog" aria-controls="marks-detail">Case study</button>
+              <a href="https://github.com/akshaylearns/Mark-Management-System" class="source" target="_blank" rel="noopener" aria-label="View Mark Management on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+            </div>
+          </div>
+          <dialog id="marks-detail" aria-labelledby="marks-title">
+            <div class="dialog-bar"><h2 id="marks-title">Mark Management</h2><button aria-label="Close case study" class="close" autofocus>×</button></div>
+            <div class="media">
+              <img class="full-image" src="assets/projects/marks.png" alt="An example mark sheet listing a fictional student’s subject scores for the midterm." loading="lazy">
+            </div>
+            <div class="dialog-body">
+              <h3>Finding the right key</h3>
+              <p>In my second year, I built this project to practise SQL. A student can sit more than one exam in the same subject, so I used the combination of student, subject and exam as the primary key.</p>
+              <h3>From entry to mark sheet</h3>
+              <p>The Flask form saves new reference records and the score in one transaction. My results query joins the marks, subjects and exams to generate a readable mark sheet.</p>
+              <h3>What came next</h3>
+              <p>I carried the same idea into hospital scheduling, where the database needs to enforce booking rules even if multiple users submit a request at once.</p>
+              <div class="project-links"><a href="https://github.com/akshaylearns/Mark-Management-System" class="source" target="_blank" rel="noopener" aria-label="View Mark Management on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a></div>
+            </div>
+          </dialog>
+        </article>
       </div>
     </section>
 
@@ -161,16 +353,12 @@
     <section id="contact" class="section">
       <div class="wrap contact reveal">
         <p class="kicker"><span></span> Contact</p><h2>Let’s <em>talk.</em></h2>
-        <p>I’m interested in AI/ML engineering and production support roles.</p>
+        <p>Hiring for a Python, applied AI or production support role? I’d love to hear about your team.</p>
         <a class="email" href="mailto:akshaydeepak45@gmail.com">akshaydeepak45@gmail.com</a>
         <div class="links"><a href="https://github.com/akshaylearns" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/akshay-deepak-sudarshana" target="_blank" rel="noopener">LinkedIn</a><a href="assets/Akshay-Deepak-Sudarshana-Resume.pdf" download>Résumé</a></div>
       </div>
     </section>
   </main>
   <footer class="wrap"><span>Akshay Deepak Sudarshana</span><a href="#top">Back to top</a></footer>
-  <dialog id="detail-dialog" aria-labelledby="dialog-title">
-    <div class="dialog-bar"><h2 id="dialog-title"></h2><button aria-label="Close dialog" class="close">×</button></div>
-    <div id="dialog-body"></div>
-  </dialog>
 </body>
 </html>
