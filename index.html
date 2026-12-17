@@ -12,8 +12,8 @@
   <meta property="og:image" content="https://akshaylearns.github.io/assets/akshay.png">
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="app.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="app.js?v=3"></script>
   <script defer src="rover.js"></script>
   <script defer src="motion.js"></script>
 </head>
@@ -120,16 +120,19 @@
           <button aria-pressed="false" data-category="ai">AI / ML</button>
         </div>
       </div>
-      <div class="project-grid">
-        <article class="project reveal" data-type="backend" id="switchyard">
-          <button type="button" class="cover" aria-label="Explore Switchyard" aria-haspopup="dialog" aria-controls="switchyard-detail">
-            <span class="trace" aria-hidden="true">
-              <span class="log-title"><span>Order trace</span><span>ORD-00005</span></span>
-              <span class="route"><i></i>Ledger<span>Recovered</span></span>
-              <span class="route"><i></i>Fulfillment<span>Reserved</span></span>
-              <span class="route"><i></i>Analytics<span>Counted</span></span>
-            </span>
-          </button>
+      <div class="showcase reveal" role="region" aria-label="Project gallery" aria-roledescription="carousel">
+        <div id="project-names" role="group" aria-label="Select a project"></div>
+        <article class="project slide" aria-roledescription="slide" data-type="backend" id="switchyard">
+          <div class="media">
+            <button type="button" class="art" data-project="switchyard" aria-label="Explore Switchyard" aria-haspopup="dialog" aria-controls="switchyard-detail">
+              <span class="trace" aria-hidden="true">
+                <span class="log-title">Order trace<span>ORD-00005</span></span>
+                <span class="route"><i></i>Ledger<span>Recovered</span></span>
+                <span class="route"><i></i>Fulfillment<span>Reserved</span></span>
+                <span class="route"><i></i>Analytics<span>Counted</span></span>
+              </span>
+            </button>
+          </div>
           <div class="details">
             <p class="category">Backend engineering</p>
             <h3>Switchyard</h3>
@@ -137,8 +140,8 @@
             <p class="evidence">21 automated tests cover recovery, warehouse operations and the AI assistant.</p>
             <ul class="tags" aria-label="Technologies"><li>Python</li><li>Flask</li><li>SQLite</li></ul>
             <div class="project-links">
+              <a href="https://github.com/akshaylearns/switchyard" class="button primary source" target="_blank" rel="noopener" aria-label="View Switchyard on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
               <button class="notes" aria-label="Switchyard case study" aria-haspopup="dialog" aria-controls="switchyard-detail">Case study</button>
-              <a href="https://github.com/akshaylearns/switchyard" class="source" target="_blank" rel="noopener" aria-label="View Switchyard on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
               <a class="demo" href="https://akshaylearns.github.io/switchyard/" target="_blank" rel="noopener">Live demo</a>
             </div>
           </div>
@@ -164,10 +167,13 @@
             </div>
           </dialog>
         </article>
-        <article class="project reveal" data-type="ai" id="receiptflow">
-          <button type="button" class="cover" aria-label="Explore ReceiptFlow" aria-haspopup="dialog" aria-controls="receiptflow-detail">
-            <img src="assets/projects/receiptflow.jpg" alt="ReceiptFlow showing a sample invoice beside its editable fields and line items." loading="lazy">
-          </button>
+        <article class="project slide" aria-roledescription="slide" data-type="ai" id="receiptflow">
+          <div class="media">
+            <button type="button" class="art" data-project="receiptflow" aria-label="Enlarge project image" title="Enlarge image" aria-haspopup="dialog" aria-controls="image-dialog">
+              <img src="assets/projects/receiptflow.jpg" alt="ReceiptFlow showing a sample invoice beside its editable fields and line items." loading="lazy">
+              <span class="zoom" aria-hidden="true"><span></span></span>
+            </button>
+          </div>
           <div class="details">
             <p class="category">Applied machine learning</p>
             <h3>ReceiptFlow</h3>
@@ -175,13 +181,13 @@
             <p class="evidence">The classifier reached 88% accuracy on 108 synthetic examples in five-fold cross-validation.</p>
             <ul class="tags" aria-label="Technologies"><li>FastAPI</li><li>RapidOCR</li><li>scikit-learn</li></ul>
             <div class="project-links">
+              <a href="https://github.com/akshaylearns/ReceiptFlow" class="button primary source" target="_blank" rel="noopener" aria-label="View ReceiptFlow on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
               <button class="notes" aria-label="ReceiptFlow case study" aria-haspopup="dialog" aria-controls="receiptflow-detail">Case study</button>
-              <a href="https://github.com/akshaylearns/ReceiptFlow" class="source" target="_blank" rel="noopener" aria-label="View ReceiptFlow on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
             </div>
           </div>
           <dialog id="receiptflow-detail" aria-labelledby="receiptflow-title">
             <div class="dialog-bar"><h2 id="receiptflow-title">ReceiptFlow</h2><button aria-label="Close case study" class="close" autofocus>×</button></div>
-            <div class="media">
+            <div class="dialog-media">
               <img class="full-image" src="assets/projects/receiptflow.jpg" alt="ReceiptFlow showing a sample invoice beside its editable fields and line items." loading="lazy">
             </div>
             <div class="dialog-body">
@@ -201,10 +207,13 @@
             </div>
           </dialog>
         </article>
-        <article class="project reveal" data-type="ai" id="classbook">
-          <button type="button" class="cover" aria-label="Explore Classbook" aria-haspopup="dialog" aria-controls="classbook-detail">
-            <img src="assets/projects/classbook.jpg" alt="Classbook teacher dashboard with class attendance, marks and lesson registers." loading="lazy">
-          </button>
+        <article class="project slide" aria-roledescription="slide" data-type="ai" id="classbook">
+          <div class="media">
+            <button type="button" class="art" data-project="classbook" aria-label="Enlarge project image" title="Enlarge image" aria-haspopup="dialog" aria-controls="image-dialog">
+              <img src="assets/projects/classbook.jpg" alt="Classbook teacher dashboard with class attendance, marks and lesson registers." loading="lazy">
+              <span class="zoom" aria-hidden="true"><span></span></span>
+            </button>
+          </div>
           <div class="details">
             <p class="category">Computer vision</p>
             <h3>Classbook</h3>
@@ -212,13 +221,13 @@
             <p class="evidence">I kept the pretrained model after fine-tuning gave the same results on a small test set.</p>
             <ul class="tags" aria-label="Technologies"><li>FaceNet</li><li>OpenCV</li><li>Flask</li></ul>
             <div class="project-links">
+              <a href="https://github.com/akshaylearns/classbook" class="button primary source" target="_blank" rel="noopener" aria-label="View Classbook on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
               <button class="notes" aria-label="Classbook case study" aria-haspopup="dialog" aria-controls="classbook-detail">Case study</button>
-              <a href="https://github.com/akshaylearns/classbook" class="source" target="_blank" rel="noopener" aria-label="View Classbook on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
             </div>
           </div>
           <dialog id="classbook-detail" aria-labelledby="classbook-title">
             <div class="dialog-bar"><h2 id="classbook-title">Classbook</h2><button aria-label="Close case study" class="close" autofocus>×</button></div>
-            <div class="media">
+            <div class="dialog-media">
               <img class="full-image" src="assets/projects/classbook.jpg" alt="Classbook teacher dashboard with class attendance, marks and lesson registers." loading="lazy">
             </div>
             <div class="dialog-body">
@@ -232,10 +241,13 @@
             </div>
           </dialog>
         </article>
-        <article class="project reveal" data-type="backend" id="hospital">
-          <button type="button" class="cover" aria-label="Explore Hospital System" aria-haspopup="dialog" aria-controls="hospital-detail">
-            <img src="assets/projects/hospital.png" alt="The Hospital System sign-in screen with separate administrator and doctor roles." loading="lazy">
-          </button>
+        <article class="project slide" aria-roledescription="slide" data-type="backend" id="hospital">
+          <div class="media">
+            <button type="button" class="art" data-project="hospital" aria-label="Enlarge project image" title="Enlarge image" aria-haspopup="dialog" aria-controls="image-dialog">
+              <img src="assets/projects/hospital.png" alt="The Hospital System sign-in screen with separate administrator and doctor roles." loading="lazy">
+              <span class="zoom" aria-hidden="true"><span></span></span>
+            </button>
+          </div>
           <div class="details">
             <p class="category">Database design</p>
             <h3>Hospital System</h3>
@@ -243,13 +255,13 @@
             <p class="evidence">MySQL enforces the booking rules even when two requests arrive together.</p>
             <ul class="tags" aria-label="Technologies"><li>Flask</li><li>MySQL</li><li>Docker</li></ul>
             <div class="project-links">
+              <a href="https://github.com/akshaylearns/hospital-system" class="button primary source" target="_blank" rel="noopener" aria-label="View Hospital System on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
               <button class="notes" aria-label="Hospital System case study" aria-haspopup="dialog" aria-controls="hospital-detail">Case study</button>
-              <a href="https://github.com/akshaylearns/hospital-system" class="source" target="_blank" rel="noopener" aria-label="View Hospital System on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
             </div>
           </div>
           <dialog id="hospital-detail" aria-labelledby="hospital-title">
             <div class="dialog-bar"><h2 id="hospital-title">Hospital System</h2><button aria-label="Close case study" class="close" autofocus>×</button></div>
-            <div class="media">
+            <div class="dialog-media">
               <img class="full-image" src="assets/projects/hospital.png" alt="The Hospital System sign-in screen with separate administrator and doctor roles." loading="lazy">
             </div>
             <div class="dialog-body">
@@ -263,10 +275,27 @@
             </div>
           </dialog>
         </article>
-        <article class="project reveal" data-type="ai" id="wastebot">
-          <button type="button" class="cover" aria-label="Explore WasteBot" aria-haspopup="dialog" aria-controls="wastebot-detail">
-            <span class="prototype"></span><span class="prototype"></span>
-          </button>
+        <article class="project slide" aria-roledescription="slide" data-type="ai" id="wastebot">
+          <div class="media">
+            <button type="button" class="art" data-project="wastebot" aria-label="Enlarge project image" title="Enlarge image" aria-haspopup="dialog" aria-controls="image-dialog">
+              <span class="prototype"></span><span class="prototype"></span>
+              <span class="zoom" aria-hidden="true"><span></span></span>
+            </button>
+            <figure class="viewer" hidden>
+              <div class="scene">
+                <canvas id="rover-model" role="img" aria-label="Interactive four-wheel WasteBot concept model"></canvas>
+                <img id="rover" src="assets/projects/prototype.jpg" alt="Two views of the four-wheel WasteBot prototype">
+                <button class="rotate">Rotate view</button>
+              </div>
+              <figcaption>
+                <div class="stages" role="group" aria-label="WasteBot walkthrough">
+                  <button aria-pressed="true">Detect</button><button aria-pressed="false">Sort</button><button aria-pressed="false">Monitor</button>
+                </div>
+                <p id="stage-description" aria-live="polite">YOLOv8 locates an item. MobileNetV2 classifies the cropped camera image.</p>
+              </figcaption>
+            </figure>
+            <button class="switch-view" aria-pressed="false">How it works</button>
+          </div>
           <div class="details">
             <p class="category">Edge AI & robotics</p>
             <h3>WasteBot</h3>
@@ -274,28 +303,14 @@
             <p class="evidence">The classifier identified 87 of 94 paper and plastic photos after we removed duplicates and overlap.</p>
             <ul class="tags" aria-label="Technologies"><li>YOLOv8</li><li>MobileNetV2</li><li>Linux</li></ul>
             <div class="project-links">
+              <a href="https://github.com/akshaylearns/WasteBot" class="button primary source" target="_blank" rel="noopener" aria-label="View WasteBot on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
               <button class="notes" aria-label="WasteBot case study" aria-haspopup="dialog" aria-controls="wastebot-detail">Case study</button>
-              <a href="https://github.com/akshaylearns/WasteBot" class="source" target="_blank" rel="noopener" aria-label="View WasteBot on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
             </div>
           </div>
           <dialog id="wastebot-detail" aria-labelledby="wastebot-title">
             <div class="dialog-bar"><h2 id="wastebot-title">WasteBot</h2><button aria-label="Close case study" class="close" autofocus>×</button></div>
-            <div class="media">
+            <div class="dialog-media">
               <img class="full-image" src="assets/projects/prototype.jpg" alt="Two views of the four-wheel rover prototype from the final-year project report." loading="lazy">
-              <figure class="viewer" hidden>
-                <div class="scene">
-                  <canvas id="rover-model" role="img" aria-label="Interactive four-wheel WasteBot concept model"></canvas>
-                  <img id="rover" src="assets/projects/prototype.jpg" alt="Two views of the four-wheel WasteBot prototype">
-                  <button class="rotate">Rotate view</button>
-                </div>
-                <figcaption>
-                  <div class="stages" role="group" aria-label="WasteBot walkthrough">
-                    <button aria-pressed="true">Detect</button><button aria-pressed="false">Sort</button><button aria-pressed="false">Monitor</button>
-                  </div>
-                  <p id="stage-description" aria-live="polite">YOLOv8 locates an item. MobileNetV2 classifies the cropped camera image.</p>
-                </figcaption>
-              </figure>
-              <button class="switch-view" aria-pressed="false">How it works</button>
             </div>
             <div class="dialog-body">
               <h3>My part in the team project</h3>
@@ -308,10 +323,13 @@
             </div>
           </dialog>
         </article>
-        <article class="project reveal" data-type="backend" id="marks">
-          <button type="button" class="cover" aria-label="Explore Mark Management" aria-haspopup="dialog" aria-controls="marks-detail">
-            <img src="assets/projects/marks.png" alt="An example mark sheet listing a fictional student’s subject scores for the midterm." loading="lazy">
-          </button>
+        <article class="project slide" aria-roledescription="slide" data-type="backend" id="marks">
+          <div class="media">
+            <button type="button" class="art" data-project="marks" aria-label="Enlarge project image" title="Enlarge image" aria-haspopup="dialog" aria-controls="image-dialog">
+              <img src="assets/projects/marks.png" alt="An example mark sheet listing a fictional student’s subject scores for the midterm." loading="lazy">
+              <span class="zoom" aria-hidden="true"><span></span></span>
+            </button>
+          </div>
           <div class="details">
             <p class="category">Web development & SQL</p>
             <h3>Mark Management</h3>
@@ -319,13 +337,13 @@
             <p class="evidence">A three-part key prevents duplicate scores and keeps midterms and finals separate.</p>
             <ul class="tags" aria-label="Technologies"><li>Python</li><li>Flask</li><li>MySQL</li></ul>
             <div class="project-links">
+              <a href="https://github.com/akshaylearns/Mark-Management-System" class="button primary source" target="_blank" rel="noopener" aria-label="View Mark Management on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
               <button class="notes" aria-label="Mark Management case study" aria-haspopup="dialog" aria-controls="marks-detail">Case study</button>
-              <a href="https://github.com/akshaylearns/Mark-Management-System" class="source" target="_blank" rel="noopener" aria-label="View Mark Management on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
             </div>
           </div>
           <dialog id="marks-detail" aria-labelledby="marks-title">
             <div class="dialog-bar"><h2 id="marks-title">Mark Management</h2><button aria-label="Close case study" class="close" autofocus>×</button></div>
-            <div class="media">
+            <div class="dialog-media">
               <img class="full-image" src="assets/projects/marks.png" alt="An example mark sheet listing a fictional student’s subject scores for the midterm." loading="lazy">
             </div>
             <div class="dialog-body">
@@ -339,7 +357,16 @@
             </div>
           </dialog>
         </article>
+        <div class="pagination">
+          <button class="previous">Previous</button>
+          <div class="indicators" aria-hidden="true"></div>
+          <button class="next">Next project</button>
+        </div>
       </div>
+      <dialog class="large" id="image-dialog" aria-labelledby="image-title">
+        <div class="dialog-bar"><h2 id="image-title"></h2><button aria-label="Close dialog" class="close" autofocus>×</button></div>
+        <div class="image-content"></div>
+      </dialog>
     </section>
 
     <section id="education" class="section wrap">

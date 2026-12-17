@@ -42,26 +42,94 @@ document.addEventListener("keydown", event => {
   }
 });
 
-const filters = all(".filters button");
 const projects = all(".project");
-for (const button of filters) {
-  button.addEventListener("click", () => {
-    for (const filter of filters) filter.setAttribute("aria-pressed", String(filter === button));
-    const category = button.dataset.category;
-    for (const project of projects) {
-      project.hidden = category !== "all" && category !== project.dataset.type;
-    }
+const gallery = find(".showcase");
+const names = find("#project-names");
+const viewer = find(".viewer");
+const switchView = find(".switch-view");
+const titleOf = project => project.querySelector(".details h3").textContent;
+let visible = projects;
+let current;
+
+function showProject(index, direction) {
+  if (!viewer.hidden) setModel(false);
+  current = visible[index];
+  for (const project of projects) project.hidden = project !== current;
+  Array.from(names.children).forEach((button, i) => {
+    button.setAttribute("aria-pressed", String(i === index));
   });
+  find(".indicators").replaceChildren(...visible.map((_, i) => node("i", "", i === index ? "active" : "")));
+  const active = names.children[index];
+  if (active.offsetLeft < names.scrollLeft || active.offsetLeft + active.offsetWidth > names.scrollLeft + names.clientWidth) {
+    names.scrollTo({ left: active.offsetLeft - (names.clientWidth - active.offsetWidth) / 2, behavior: paused() ? "instant" : "smooth" });
+  }
+  if (!direction || paused() || reduced.matches) return;
+  for (const panel of current.querySelectorAll(".art, .details")) {
+    panel.getAnimations().forEach(animation => animation.cancel());
+    panel.animate([{ opacity: .2, transform: "translateX(" + 22 * direction + "px)" }, { opacity: 1, transform: "none" }],
+      { duration: 460, easing: "cubic-bezier(.2,.75,.2,1)" });
+  }
 }
 
-for (const project of projects) {
-  const dialog = project.querySelector("dialog");
-  for (const button of project.querySelectorAll("[aria-haspopup=dialog]")) {
-    button.addEventListener("click", () => {
-      dialog.showModal();
-      dialog.scrollTop = 0;
-    });
+function filterProjects(type) {
+  visible = projects.filter(project => type === "all" || project.dataset.type === type);
+  for (const button of all(".filters button")) {
+    button.setAttribute("aria-pressed", String(button.dataset.category === type));
   }
+  names.replaceChildren(...visible.map((project, index) => {
+    const button = node("button", titleOf(project));
+    button.setAttribute("aria-controls", project.id);
+    button.addEventListener("click", () => showProject(index, Math.sign(index - visible.indexOf(current))));
+    return button;
+  }));
+  showProject(0, current ? 1 : 0);
+}
+for (const button of all(".filters button")) {
+  button.addEventListener("click", () => filterProjects(button.dataset.category));
+}
+filterProjects("all");
+
+function step(amount) {
+  const index = (visible.indexOf(current) + amount + visible.length) % visible.length;
+  showProject(index, amount);
+}
+find(".previous").addEventListener("click", () => step(-1));
+find(".next").addEventListener("click", () => step(1));
+gallery.addEventListener("keydown", event => {
+  if (event.target.closest("dialog") || !["ArrowRight", "ArrowLeft"].includes(event.key)) return;
+  event.preventDefault();
+  const focusName = names.contains(event.target) || current.contains(event.target);
+  step(event.key === "ArrowRight" ? 1 : -1);
+  if (focusName) names.children[visible.indexOf(current)].focus({ preventScroll: true });
+});
+
+let touchStart;
+gallery.addEventListener("touchstart", event => {
+  touchStart = event.target.closest(".art") && event.touches.length === 1 ? event.touches[0] : null;
+}, { passive: true });
+gallery.addEventListener("touchend", event => {
+  if (!touchStart) return;
+  const { clientX, clientY } = event.changedTouches[0];
+  const distance = clientX - touchStart.clientX;
+  if (Math.abs(distance) > 52 && Math.abs(distance) > 1.4 * Math.abs(clientY - touchStart.clientY)) step(distance < 0 ? 1 : -1);
+  touchStart = null;
+});
+
+const imageDialog = find("#image-dialog");
+for (const button of all(".project [aria-haspopup=dialog]")) {
+  button.addEventListener("click", () => {
+    const dialog = document.getElementById(button.getAttribute("aria-controls"));
+    if (dialog === imageDialog) {
+      const image = current.querySelector(".full-image").cloneNode();
+      image.loading = "eager";
+      find("#image-title").textContent = titleOf(current);
+      find(".image-content").replaceChildren(image);
+    }
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  });
+}
+for (const dialog of all("dialog")) {
   dialog.querySelector(".close").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", event => {
     if (event.target !== dialog) return;
@@ -103,20 +171,14 @@ find("#fix-tax").addEventListener("click", () => { tax.value = "252"; checkInvoi
 find("#receiptflow-detail").addEventListener("close", () => { tax.value = tax.defaultValue; checkInvoice(); });
 checkInvoice();
 
-const viewer = find(".viewer");
-const switchView = find(".switch-view");
 function setModel(open) {
-  find("#wastebot .full-image").hidden = open;
+  find("#wastebot .art").hidden = open;
   viewer.hidden = !open;
   const walkthrough = viewer.classList.contains("interactive") ? "Explore 3D concept" : "How it works";
   switchView.textContent = open ? "Prototype photos" : walkthrough;
   switchView.setAttribute("aria-pressed", String(open));
 }
-switchView.addEventListener("click", () => {
-  setModel(viewer.hidden);
-  find("#wastebot-detail").scrollTop = 0;
-});
-find("#wastebot-detail").addEventListener("close", () => setModel(false));
+switchView.addEventListener("click", () => setModel(viewer.hidden));
 const stageDescriptions = [
   "YOLOv8 locates an item. MobileNetV2 classifies the cropped camera image.",
   "The operator controls pickup. The sorting mechanism has destinations for paper and plastic.",
