@@ -384,3 +384,4 @@ body:has(dialog[open]) { overflow: hidden }
 .paused .belt { mask-image: none; overflow-x: auto; scrollbar-width: thin }
 .paused .belt li[aria-hidden] { display: none }
 .paused .belt ul { animation: none; margin: auto }
+.art[data-project=reviewpulse] { background: linear-gradient(140deg, #b8b5ec, #5b5387) }

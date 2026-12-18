@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ReviewPulse · Apparel intelligence</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <div class="brand">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="11" fill="#6549ea" />
+            <path
+              d="M5 19h6l4-10 6 18 4-11 2 3h4"
+              fill="none"
+              stroke="white"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              stroke-width="2.6"
+            /></svg
+          >ReviewPulse
+        </div>
+        <nav aria-label="Workspace">
+          <button data-view="overview" class="active">Overview</button
+          ><button data-view="products">Products</button
+          ><button data-view="model">Model lab</button>
+        </nav>
+        <div class="tools">
+          <button id="ask" class="plain" data-icon="spark">Ask reviews</button
+          ><button class="primary" id="import" data-icon="up">Import</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="notice" role="status" hidden></div>
+      <div class="heading">
+        <div>
+          <p class="eyebrow">APPAREL INTELLIGENCE</p>
+          <h1 id="title">Review overview</h1>
+        </div>
+        <div class="tools" id="sources">
+          <label class="select collection"
+            ><span class="sr">Collection</span
+            ><select id="collection"></select
+          ></label>
+          <button id="export" class="outline" data-icon="download">
+            Export
+          </button>
+        </div>
+      </div>
+      <div id="filters">
+        <label class="search"
+          ><span class="sr">Search reviews</span
+          ><input
+            id="q"
+            placeholder="Search reviews…"
+            type="search"
+            maxlength="200"
+        /></label>
+        <label class="select"
+          ><span class="sr">Product</span
+          ><select id="product"></select
+        ></label>
+        <label class="select"
+          ><span class="sr">Category</span
+          ><select id="category"></select
+        ></label>
+        <label class="select"
+          ><span class="sr">Stars</span
+          ><select id="rating">
+            <option value="">All ratings</option>
+            <option value="5">5 stars</option>
+            <option value="4">4 stars</option>
+            <option value="3">3 stars</option>
+            <option value="2">2 stars</option>
+            <option value="1">1 star</option>
+            <option value="unrated">Unrated</option>
+          </select></label
+        >
+        <label class="select"
+          ><span class="sr">Sentiment</span
+          ><select id="sentiment">
+            <option value="">All sentiments</option>
+            <option value="positive">Positive</option>
+            <option value="neutral">Neutral</option>
+            <option value="negative">Negative</option>
+          </select></label
+        >
+        <label class="select"
+          ><span class="sr">Aspect</span
+          ><select id="topic"></select
+        ></label>
+        <button
+          id="dates"
+          class="outline"
+          data-icon="calendar"
+          aria-label="Date range"
+        >
+          Dates</button
+        ><button id="clear" class="plain">Reset</button>
+      </div>
+      <section id="overview">
+        <div class="cards">
+          <article>
+            <h2>Sentiment mix</h2>
+            <div id="mix"></div>
+          </article>
+          <article class="fit">
+            <h2>Sizing signals</h2>
+            <span class="flag">4–5 ★</span>
+            <div id="sizing"></div>
+            <button class="textlink" id="inspect">Inspect matches →</button>
+          </article>
+          <article>
+            <h2>Most discussed</h2>
+            <div id="topics"></div>
+          </article>
+        </div>
+        <section class="panel">
+          <div class="bar">
+            <h2>Review evidence <span id="count"></span></h2>
+            <div class="switch">
+              <button id="all" class="active">All reviews</button
+              ><button id="only">Sizing matches</button>
+            </div>
+          </div>
+          <div class="row tablehead">
+            <span>Product</span><span>Rating</span><span>Customer feedback</span
+            ><span>Prediction</span><span></span>
+          </div>
+          <div id="evidence"></div>
+          <div class="bar paging">
+            <span id="range"></span>
+            <div class="tools">
+              <button id="back" class="outline">Previous</button
+              ><button id="next" class="outline">Next</button>
+            </div>
+          </div>
+        </section>
+      </section>
+      <section id="products" hidden>
+        <div class="panel inset">
+          <div class="heading">
+            <h2>Compare products</h2>
+            <button id="patterns" class="outline">
+              Explore complaint patterns
+            </button>
+          </div>
+          <p>
+            Review volumes differ. Rates describe only the selected reviews.
+            Click a product to check the wording.
+          </p>
+          <div id="compare"></div>
+        </div>
+        <div class="cards lower">
+          <article>
+            <h2>Monthly sentiment</h2>
+            <div id="trend"></div>
+          </article>
+          <article>
+            <h2>Aspect sentiment</h2>
+            <div id="aspectBars"></div>
+          </article>
+          <article>
+            <h2>What to investigate</h2>
+            <div id="recommend"></div>
+          </article>
+        </div>
+      </section>
+      <section id="model" hidden></section>
+      <footer>
+        <span id="status">Loading local reviews…</span
+        ><span>Predictions are estimates. Check the original wording.</span>
+      </footer>
+    </main>
+    <section id="printReport"></section>
+    <dialog id="modal">
+      <form method="dialog">
+        <button class="close" aria-label="Close">×</button>
+      </form>
+      <div id="content"></div>
+    </dialog>
+  </body>
+</html>

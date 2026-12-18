@@ -12,7 +12,7 @@
   <meta property="og:image" content="https://akshaylearns.github.io/assets/akshay.png">
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script defer src="app.js?v=3"></script>
   <script defer src="rover.js"></script>
   <script defer src="motion.js"></script>
@@ -57,7 +57,7 @@
           <p class="kicker"><span></span> Computer Science Graduate · 2026</p>
           <h1 id="name"><span>Akshay Deepak</span> <strong>Sudarshana<span>.</span></strong></h1>
           <h2>Python Developer · Backend &amp; Applied AI</h2>
-          <p class="lead">I build software that helps people catch invoice errors, take attendance with a camera and recover orders after a crash.</p>
+          <p class="lead">I build tools to analyse customer feedback, catch invoice errors and recover orders after a crash.</p>
           <div class="actions">
             <a class="button primary" href="#projects">View projects</a>
             <a class="button outline" href="assets/Akshay-Deepak-Sudarshana-Resume.pdf" download><svg aria-hidden="true"><use href="#file"/></svg>Download résumé</a>
@@ -122,6 +122,42 @@
       </div>
       <div class="showcase reveal" role="region" aria-label="Project gallery" aria-roledescription="carousel">
         <div id="project-names" role="group" aria-label="Select a project"></div>
+        <article class="project slide" aria-roledescription="slide" data-type="ai" id="reviewpulse">
+          <div class="media">
+            <button type="button" class="art" data-project="reviewpulse" aria-label="Enlarge ReviewPulse dashboard" title="Enlarge dashboard" aria-haspopup="dialog" aria-controls="image-dialog">
+              <img src="assets/projects/reviewpulse.png" alt="ReviewPulse dashboard with review sentiment, sizing signals and highlighted customer feedback.">
+              <span class="zoom" aria-hidden="true"><span></span></span>
+            </button>
+          </div>
+          <div class="details">
+            <p class="category">Natural language processing</p>
+            <h3>ReviewPulse</h3>
+            <p class="description">I built a review explorer that finds sizing concerns in four- and five-star clothing reviews and shows the words behind each match.</p>
+            <p class="evidence">Logistic regression scored 0.633 macro F1 on 600 held-out reviews using star ratings as approximate labels.</p>
+            <ul class="tags" aria-label="Technologies"><li>Python</li><li>scikit-learn</li><li>FastAPI</li><li>SQLite</li></ul>
+            <div class="project-links">
+              <a href="https://github.com/akshaylearns/ReviewPulse" class="button primary source" target="_blank" rel="noopener" aria-label="View ReviewPulse on GitHub"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+              <button class="notes" aria-label="ReviewPulse case study" aria-haspopup="dialog" aria-controls="reviewpulse-detail">Case study</button>
+              <a class="demo" href="reviewpulse/" target="_blank" rel="noopener">Live demo</a>
+            </div>
+          </div>
+          <dialog id="reviewpulse-detail" aria-labelledby="reviewpulse-title">
+            <div class="dialog-bar"><h2 id="reviewpulse-title">ReviewPulse</h2><button aria-label="Close case study" class="close" autofocus>×</button></div>
+            <div class="dialog-body">
+              <img class="full-image" src="assets/projects/reviewpulse.png" alt="ReviewPulse with a sizing phrase highlighted in a five-star review." loading="lazy">
+              <h3>Why look at five-star reviews?</h3>
+              <p>A buyer can love the fabric and still need a different size. I kept overall sentiment and sizing phrases separate so that a positive prediction never hides a potential fit issue.</p>
+              <h3>How I chose the classifier</h3>
+              <p>I split 5,000 apparel reviews into training, validation, test and demo groups. I compared a majority baseline, Naive Bayes, logistic regression and a linear SVM. I also evaluated frozen MiniLM embeddings. The simpler TF-IDF and logistic regression approach had the best validation macro F1.</p>
+              <h3>Where it struggles</h3>
+              <p>The classifier found just 28 of the 68 three-star reviews in the test set. Three stars can indicate a mixture of opinions. The app lets readers inspect the actual wording and see which phrases caused a match.</p>
+              <h3>Try it</h3>
+              <p>The preview uses 42 invented reviews. Choose Inspect matches and open Luna jeans to see how a sizing phrase can appear even when the customer was happy with their normal size.</p>
+              <div class="project-links"><a href="https://github.com/akshaylearns/ReviewPulse" class="source" target="_blank" rel="noopener">GitHub</a>
+                <a class="demo" href="reviewpulse/" target="_blank" rel="noopener">Live demo</a></div>
+            </div>
+          </dialog>
+        </article>
         <article class="project slide" aria-roledescription="slide" data-type="backend" id="switchyard">
           <div class="media">
             <button type="button" class="art" data-project="switchyard" aria-label="Explore Switchyard" aria-haspopup="dialog" aria-controls="switchyard-detail">
